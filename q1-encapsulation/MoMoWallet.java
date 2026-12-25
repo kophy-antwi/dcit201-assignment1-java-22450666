@@ -25,5 +25,40 @@ public class MoMoWallet {
             this.pin = pin;
             this.balance = 0;
         }
+    public boolean deposit(double amount) {
+        if (!(amount > 0)) {
+            return false;
+        }
+        balance += amount;
+        transactionCount++;
+        return true;
+    }
+
+    public boolean withdraw(double amount, String pin) {
+        if (!this.pin.equals(pin)) {
+            return false;
+        }
+        if (!(amount > 0) || amount > balance) {
+            return false;
+        }
+        if (withdrawnToday + amount > DAILY_LIMIT) {
+            return false;
+        }
+        balance -= amount;
+        withdrawnToday += amount;
+        transactionCount++;
+        return true;
+    }
+
+    public boolean transfer(MoMoWallet to, double amount, String pin) {
+        if (to == null || to == this) {
+            return false;
+        }
+        if (!withdraw(amount, pin)) {
+            return false;
+        }
+        to.deposit(amount);
+        return true;
+    }
     }
 

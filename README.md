@@ -95,3 +95,51 @@ java: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in
   overridden method is final
 ```
 getRegistrationNumber() is declared final in Vehicle, so no subclass can override it. Taxi still inherits the method and can call it, but it can't replace it. This stops a subclass from reporting a different registration number from the one the vehicle was created with. The error appears at compile time, so the program can't be built until the method is removed.
+
+
+## Question 3: Polymorphism
+
+### How to run
+```
+cd q3-polymorphism
+javac *.java
+java PayrollTest
+```
+
+### Output
+```
+S001 | Kwame Mensah | Salaried | GHS 3000.00
+H002 | Ama Boateng | Hourly | GHS 3800.00
+C003 | Kofi Asante | Commission | GHS 2500.00
+I004 | Esi Owusu | Intern | GHS 1200.00
+H005 | Yaw Darko | Hourly | GHS 2400.00
+Total payroll: GHS 12900.00
+Bonus at 10%: GHS 250.00
+Bonus at 15%: GHS 375.00
+Kwame Mensah is on a fixed amount
+Ama Boateng worked 180.0 hours
+Kofi Asante sold GHS 10000.00
+Esi Owusu is on a fixed amount
+Yaw Darko worked 120.0 hours
+Name: Kofi Asante
+Staff ID: C003
+
+```
+
+### Compile-time polymorphism
+I used this in `Payroll`, where there are two methods called
+`calculateBonus`. One takes only an employee and gives 10%. The other
+also takes a percentage. Java can tell which one I mean from what I pass
+in, and it decides this when the code is compiled.
+
+### Run-time polymorphism
+This comes from overriding. `HourlyEmployee` and `CommissionEmployee`
+have their own `calculatePay()` and `getRole()`, and `Intern` has its own
+`getRole()`. Which version runs is only decided while the program is
+running.
+
+### Why each employee prints the correct role
+Even though the array is `Employee[]`, the objects inside it don't turn
+into plain employees. An intern is still an `Intern`. So when `toString()`
+calls `getRole()`, Java checks what the object really is and runs that
+class's method. That's why the intern prints "Intern" and not "Salaried".

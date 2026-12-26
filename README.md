@@ -182,3 +182,8 @@ Explanation: Notification is declared abstract and has abstract methods with no 
 I made Notification an abstract class because emails, SMS messages and push messages are all kinds of notification, and they have a lot in common. Each one has a recipient and a message, and they're all sent the same way, so it makes sense to write that code once in the parent class. But each type has its own channel name, cost and way of checking the recipient, so those methods are left for the subclasses to fill in. An interface wouldn't work as well here, because it can't store the recipient and message for each object or have a constructor.
 
 Schedulable is an interface because not every notification can be scheduled. An email can, but a push notification can't. If I put schedule() inside Notification, every subclass would be forced to have it, even when it doesn't make sense. With an interface, only the classes that need scheduling implement it, so EmailNotification can be a Notification and be Schedulable at the same time.
+
+
+## Use of AI tools
+
+I used Claude to guide me through the steps of the assignment, explain concepts and check my work.

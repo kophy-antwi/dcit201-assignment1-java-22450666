@@ -48,3 +48,50 @@ There is no setBalance() because the balance should only change through deposit(
 
 If balance were public, any code could change it directly, for example wallet.balance = -500;. This would skip the amount check, the PIN check and the daily limit, so money could be created or taken without permission. withdrawnToday and transactionCount would not be updated either, so the wallet's records would no longer match its balance.
 
+
+## Question 2: Inheritance
+
+### How to run
+```
+cd q2-inheritance
+javac *.java
+java VehicleTest
+```
+
+### Output
+```
+Reg: GR-1234-24 | Capacity: 15 | Route: Adum - Tech
+Fare for 20 km: GHS 21.00
+
+Reg: AS-5678-23 | Capacity: 4 | A/C: Yes
+Fare for 20 km: GHS 48.00
+
+Reg: GT-9012-22 | Capacity: 45 | Company: STC
+Fare for 20 km: GHS 80.00
+
+Reg: AS-3456-25 | Capacity: 30 | Company: VIP | Wi-Fi: Yes
+Fare for 20 km: GHS 135.00
+
+Reg: AS-1111-24 | Capacity: 4 | A/C: No
+Fare for 20 km: GHS 40.00
+Registration: GT-9012-22
+Capacity: 45
+Company: STC
+
+```
+
+### Class hierarchy
+```
+Vehicle
+├── Trotro
+├── Taxi
+└── IntercityBus
+    └── VipBus
+```
+
+### Overriding getRegistrationNumber() in Taxi
+```
+java: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+  overridden method is final
+```
+getRegistrationNumber() is declared final in Vehicle, so no subclass can override it. Taxi still inherits the method and can call it, but it can't replace it. This stops a subclass from reporting a different registration number from the one the vehicle was created with. The error appears at compile time, so the program can't be built until the method is removed.

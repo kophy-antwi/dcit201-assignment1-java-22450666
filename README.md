@@ -143,3 +143,42 @@ Even though the array is `Employee[]`, the objects inside it don't turn
 into plain employees. An intern is still an `Intern`. So when `toString()`
 calls `getRole()`, Java checks what the object really is and runs that
 class's method. That's why the intern prints "Intern" and not "Salaried".
+
+
+## Question 4: Abstraction
+
+### How to run
+
+    cd q4-abstraction
+    javac *.java
+    java NotificationTest
+
+### Output
+```
+--- Sending notifications ---
+Email to silas@example.com: Your Question 4 assignment has... | Cost: GHS 0.00
+SMS to 0241234567: Lecture starts at 8 am. | Cost: GHS 0.05
+Push to tok_abc123456: You have a new message. | Cost: GHS 0.00
+Failed: invalid Email recipient silas.example
+SMS to 0551234567: Reminder: Reminder: Reminder: ... | Cost: GHS 0.10
+Total cost: GHS 0.15
+--- Scheduling notifications ---
+Email to silas@example.com scheduled for 2027-01-05 09:00
+SMS to 0241234567 scheduled for 2027-01-05 09:00
+SMS to 0551234567 scheduled for 2027-01-05 09:00
+
+```
+
+### Trying new Notification(...) in main
+
+Compiler error:
+```
+java: Notification is abstract; cannot be instantiated
+```
+Explanation: Notification is declared abstract and has abstract methods with no body (getChannel, isValidRecipient and getCost), so it is an incomplete class. Only concrete subclasses such as EmailNotification can be instantiated.
+
+### Why is Notification an abstract class and Schedulable an interface?
+
+I made Notification an abstract class because emails, SMS messages and push messages are all kinds of notification, and they have a lot in common. Each one has a recipient and a message, and they're all sent the same way, so it makes sense to write that code once in the parent class. But each type has its own channel name, cost and way of checking the recipient, so those methods are left for the subclasses to fill in. An interface wouldn't work as well here, because it can't store the recipient and message for each object or have a constructor.
+
+Schedulable is an interface because not every notification can be scheduled. An email can, but a push notification can't. If I put schedule() inside Notification, every subclass would be forced to have it, even when it doesn't make sense. With an interface, only the classes that need scheduling implement it, so EmailNotification can be a Notification and be Schedulable at the same time.
